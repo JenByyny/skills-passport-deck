@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consumer Platform Vision — A Portfolio of Explorations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#120A26; --ink2:#1B1136; --panel:#22183f; --panel2:#291d4d;
+  --line:rgba(167,139,250,.18); --line2:rgba(167,139,250,.30);
+  --text:#F3EEFF; --muted:#A99FCB; --muted2:#7E749F;
+  --violet:#A78BFA; --coral:#FF6B5C; --amber:#F5A623; --teal:#16B8A6;
+  --disp:'Fraunces',Georgia,serif; --body:'Hanken Grotesk',system-ui,sans-serif; --mono:'DM Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+a{color:inherit;text-decoration:none}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--violet)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(18,10,38,.72);border-bottom:1px solid var(--line);transition:.3s}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font-family:var(--disp);font-weight:600;font-size:1.05rem;letter-spacing:.01em}
+.brand b{color:var(--amber);font-weight:700}
+.navlinks{display:flex;gap:26px;font-size:.84rem;color:var(--muted)}
+.navlinks a:hover{color:var(--text)}
+@media(max-width:720px){.navlinks{display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;z-index:0}
+.b1{width:620px;height:620px;background:#5b21b6;top:-160px;right:-140px}
+.b2{width:440px;height:440px;background:#7c2d12;bottom:-120px;right:120px;opacity:.32}
+.b3{width:360px;height:360px;background:#0f766e;bottom:-160px;left:-120px;opacity:.28}
+.spine{position:absolute;top:0;bottom:0;right:9%;display:flex;gap:10px;z-index:0;opacity:.5}
+.spine i{width:2px;background:linear-gradient(var(--violet),transparent)}
+.hero-in{position:relative;z-index:2;padding:120px 0 70px}
+.hero h1{font-family:var(--disp);font-weight:700;font-size:clamp(2.8rem,7.5vw,6rem);line-height:.98;letter-spacing:-.02em;margin:.5rem 0 .4rem}
+.hero .sub{font-family:var(--disp);font-style:italic;font-weight:500;font-size:clamp(1.3rem,3vw,2.1rem);color:var(--amber)}
+.hero .lede{max-width:660px;color:var(--muted);font-size:1.08rem;margin:1.6rem 0 2.2rem}
+.hero .meta{display:flex;gap:18px;align-items:center;border-left:3px solid var(--coral);padding-left:16px}
+.hero .meta b{font-size:1.05rem} .hero .meta span{color:var(--muted2);font-size:.9rem}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;color:var(--muted2);text-transform:uppercase;z-index:2;animation:bob 2s infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+
+/* SECTION SHELL */
+section.block{padding:96px 0;position:relative}
+.sec-eyebrow{display:block;margin-bottom:14px}
+.sec-h{font-family:var(--disp);font-weight:600;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.05;letter-spacing:-.01em;max-width:18ch}
+.sec-intro{color:var(--muted);max-width:64ch;margin-top:18px;font-size:1.05rem}
+
+/* THROUGHLINE */
+.throughline{background:linear-gradient(180deg,var(--ink),var(--ink2))}
+.nodes{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:54px;position:relative}
+.nodes:before{content:"";position:absolute;top:27px;left:11%;right:11%;height:2px;background:var(--line2)}
+.node{text-align:center;position:relative}
+.node-dot{width:54px;height:54px;border-radius:50%;background:var(--c);color:#1b1233;font-family:var(--disp);font-weight:700;font-size:1.4rem;display:grid;place-items:center;margin:0 auto 16px;border:4px solid var(--ink2);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.node-phase{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--c)}
+.node-label{font-family:var(--disp);font-weight:600;font-size:1.15rem;margin:6px 0 8px}
+.node-note{font-size:.86rem;color:var(--muted);line-height:1.5}
+@media(max-width:760px){.nodes{grid-template-columns:1fr 1fr}.nodes:before{display:none}}
+
+/* PILLARS */
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:52px}
+.pillar{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px;position:relative;overflow:hidden;transition:.35s}
+.pillar:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--c)}
+.pillar:hover{transform:translateY(-4px);border-color:var(--c);background:var(--panel2)}
+.pillar-ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;color:#1b1233;margin-bottom:16px}
+.pillar h3{font-family:var(--disp);font-weight:600;font-size:1.35rem;letter-spacing:-.01em}
+.pillar-sum{color:var(--muted);font-size:.96rem;margin:12px 0 18px}
+.pillar-row{font-size:.9rem;color:#D9D1F2;padding:9px 0;border-top:1px solid var(--line)}
+.pillar-row .k{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--c);display:inline-block;min-width:84px;margin-right:8px}
+@media(max-width:760px){.pillars{grid-template-columns:1fr}}
+
+/* FILTER */
+.filterbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.chip{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--muted);background:transparent;border:1px solid var(--line2);padding:9px 16px;border-radius:30px;cursor:pointer;transition:.25s}
+.chip:hover{color:var(--text);border-color:var(--violet)}
+.chip.active{color:#1b1233;background:var(--c,#A78BFA);border-color:transparent;font-weight:500}
+
+/* GROUPS + PROJECTS */
+.group{margin-top:74px}
+.group-head{display:flex;gap:20px;margin-bottom:34px;align-items:stretch}
+.group-line{width:4px;border-radius:4px;background:var(--c);flex:none}
+.group-eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+.group-title{font-family:var(--disp);font-weight:600;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.1;margin:6px 0 10px;letter-spacing:-.01em}
+.group-blurb{color:var(--muted);max-width:70ch;font-size:1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px 28px 22px;transition:.35s;position:relative;overflow:hidden}
+.proj:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 22px 50px rgba(0,0,0,.4)}
+.proj-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.proj-num{font-family:var(--disp);font-weight:700;font-size:2.1rem;color:var(--line2);line-height:1}
+.proj:hover .proj-num{color:var(--c)}
+.proj-meta{text-align:right;display:flex;flex-direction:column;gap:7px;align-items:flex-end}
+.tag{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#1b1233;padding:4px 10px;border-radius:20px;font-weight:500}
+.date{font-family:var(--mono);font-size:.74rem;color:var(--muted2)}
+.proj-title{font-family:var(--disp);font-weight:600;font-size:1.4rem;line-height:1.12;letter-spacing:-.01em;margin:16px 0 18px}
+.dims{display:flex;flex-direction:column;gap:14px}
+.dim-k{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:4px}
+.dim p{font-size:.92rem;color:#D6CEF0;line-height:1.5}
+.proj-foot{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+.proj-foot span{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin-right:6px}
+
+/* CLOSING */
+.closing{background:linear-gradient(160deg,var(--ink2),#0d0720);text-align:center;padding:120px 0}
+.closing h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.02em;max-width:16ch;margin:18px auto 0}
+.closing p{color:var(--muted);max-width:60ch;margin:24px auto 0;font-size:1.05rem}
+.closing .sig{margin-top:40px;font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;color:var(--muted2)}
+.closing .sig b{color:var(--amber)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+footer.foot{border-top:1px solid var(--line);padding:30px 0;font-size:.82rem;color:var(--muted2);text-align:center}
+</style></head>
+<body>
+
+<nav><div class="wrap">
+  <div class="brand">Consumer <b>Vision</b></div>
+  <div class="navlinks">
+    <a href="#throughline">Throughline</a>
+    <a href="#pillars">Pillars</a>
+    <a href="#work">Work</a>
+    <a href="#close">Direction</a>
+  </div>
+</div></nav>
+
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="spine"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap hero-in">
+    <span class="eyebrow">Udemy · Growth &amp; Discovery / Consumer Design</span>
+    <h1>Consumer Platform Vision</h1>
+    <div class="sub">A Portfolio of Explorations</div>
+    <p class="lede">A year of vision work re-imagining Udemy&#x27;s consumer experience — from the search bar to a career-long companion. Each exploration ladders up to one throughline: turn a course marketplace into an AI-native, mobile-first companion that learners return to every day.</p>
+    <div class="meta"><b>Jen Byyny</b><span>May 2025 – June 2026</span></div>
+  </div>
+  <div class="scroll-cue">Scroll &#8595;</div>
+</header>
+
+<section class="block throughline" id="throughline">
+  <div class="wrap">
+    <span class="eyebrow sec-eyebrow">The throughline</span>
+    <h2 class="sec-h">One year, one direction of travel</h2>
+    <div class="nodes">
+        <div class="node reveal" style="--c:#16B8A6;--d:0ms">
+          <div class="node-dot">1</div>
+          <div class="node-phase">Foundation</div>
+          <div class="node-label">Simpler, guided structure</div>
+          <div class="node-note">Navigation, hubs, channels, results pages and personas — clearing clutter and grounding decisions in real learners.</div>
+        </div>
+        <div class="node reveal" style="--c:#FF6B5C;--d:90ms">
+          <div class="node-dot">2</div>
+          <div class="node-phase">Habit</div>
+          <div class="node-label">Everyday engagement</div>
+          <div class="node-note">Feeds, shorts and timing metaphors that build a daily learning habit between structured courses.</div>
+        </div>
+        <div class="node reveal" style="--c:#A78BFA;--d:180ms">
+          <div class="node-dot">3</div>
+          <div class="node-phase">Intelligence</div>
+          <div class="node-label">AI-native discovery</div>
+          <div class="node-note">Conversational search and one cohesive AI surface that understands intent, not just keywords.</div>
+        </div>
+        <div class="node reveal" style="--c:#F5A623;--d:270ms">
+          <div class="node-dot">4</div>
+          <div class="node-phase">North Star</div>
+          <div class="node-label">A career companion</div>
+          <div class="node-note">A portable skills identity and a single mobile app that follow the learner across products and across a career.</div>
+        </div></div>
+  </div>
+</section>
+
+<section class="block" id="pillars">
+  <div class="wrap">
+    <span class="eyebrow sec-eyebrow">Strategic pillars</span>
+    <h2 class="sec-h">Four pillars, one companion</h2>
+    <p class="sec-intro">Every exploration ladders up to four strategic bets — each defined by what it does for the learner and what it does for the business.</p>
+    <div class="pillars">
+        <article class="pillar reveal" style="--c:#F5A623;--d:0ms">
+          <div class="pillar-ic" style="background:#F5A623">&#9788;</div>
+          <h3>From Marketplace to Career Companion</h3>
+          <p class="pillar-sum">An identity and credential that follow the learner across products and beyond the platform — reframing Udemy from a place you buy courses to a companion you carry through a career.</p>
+          <div class="pillar-row"><span class="k">Learner</span>Continuity of context and proof of skills everywhere learners go.</div>
+          <div class="pillar-row"><span class="k">Business</span>Higher lifetime value, switching costs and a defensible cross-product identity layer.</div>
+        </article>
+        <article class="pillar reveal" style="--c:#A78BFA;--d:80ms">
+          <div class="pillar-ic" style="background:#A78BFA">&#10024;</div>
+          <h3>AI-Native Discovery</h3>
+          <p class="pillar-sum">Replace keyword search with conversation and consolidate every AI touchpoint into one persistent, contextual surface — a single, personal AI companion across the platform.</p>
+          <div class="pillar-row"><span class="k">Learner</span>Describe a goal in plain language and be guided to the right content sooner.</div>
+          <div class="pillar-row"><span class="k">Business</span>Higher activation and search-to-enroll conversion; richer intent signals; one defensible AI surface.</div>
+        </article>
+        <article class="pillar reveal" style="--c:#FF6B5C;--d:160ms">
+          <div class="pillar-ic" style="background:#FF6B5C">&#9889;</div>
+          <h3>Everyday Engagement</h3>
+          <p class="pillar-sum">Short-form learning, feeds and timing metaphors that fit into the moments between structured courses and build a daily learning habit.</p>
+          <div class="pillar-row"><span class="k">Learner</span>Low-friction, snackable learning that reinforces courses and fits spare minutes.</div>
+          <div class="pillar-row"><span class="k">Business</span>Directly targets daily and weekly active learning (DAL / WAL) through habit loops.</div>
+        </article>
+        <article class="pillar reveal" style="--c:#16B8A6;--d:240ms">
+          <div class="pillar-ic" style="background:#16B8A6">&#9776;</div>
+          <h3>A Simpler, Guided Foundation</h3>
+          <p class="pillar-sum">Navigation, structure, results pages, onboarding and learner personas — the groundwork that clears clutter and makes every session easier to act on.</p>
+          <div class="pillar-row"><span class="k">Learner</span>Clearer wayfinding, calmer pages and a warmer first run.</div>
+          <div class="pillar-row"><span class="k">Business</span>Reduces cognitive overload that hurts conversion and modernizes surfaces every session touches.</div>
+        </article></div>
+  </div>
+</section>
+
+<section class="block" id="work">
+  <div class="wrap">
+    <span class="eyebrow sec-eyebrow">The work · 15 explorations</span>
+    <h2 class="sec-h">Vision designs, project by project</h2>
+    <p class="sec-intro">Each project highlights the strategic thinking behind it, the benefit to learners and engagement, and the impact on Udemy's business.</p>
+    <div class="filterbar"><button class="chip active" data-f="all">All work</button><button class="chip" data-f="north-star" style="--c:#F5A623">The North Star</button><button class="chip" data-f="ai-discovery" style="--c:#A78BFA">AI-Native Discovery</button><button class="chip" data-f="engagement" style="--c:#FF6B5C">Everyday Engagement</button><button class="chip" data-f="foundation" style="--c:#16B8A6">A Simpler, Guided Foundation</button></div>
+    
+        <section class="group" data-sec="north-star" id="north-star">
+          <div class="group-head reveal" style="--c:#F5A623">
+            <div class="group-line"></div>
+            <div>
+              <span class="group-eyebrow" style="color:#F5A623">The North Star</span>
+              <h2 class="group-title">A career companion beyond the platform</h2>
+              <p class="group-blurb">The most recent and furthest-reaching work: a portable learning identity and a single mobile app that unify the consumer vision.</p>
+            </div>
+          </div>
+          <div class="grid">
+          <article class="proj reveal" data-sec="north-star" style="--c:#F5A623">
+            <header class="proj-head">
+              <span class="proj-num">01</span>
+              <div class="proj-meta">
+                <span class="tag" style="background:#F5A623">North Star</span>
+                <span class="date">May / June 2026</span>
+              </div>
+            </header>
+            <h3 class="proj-title">Skills Passport – Native Mobile</h3>
+            <div class="dims">
+              <div class="dim"><span class="dim-k" style="color:#C4B5FD">Vision &amp; strategy</span><p>A portable credential and learning identity that follows the learner across every product and beyond the platform — pairing structured courses with short-form moments so context persists across a career, not a session.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#FF8F84">Learner &amp; engagement</span><p>Learners carry proof of their skills everywhere they explore; bite-size moments reinforce structured learning and create a reason to return.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#F7B84B">Business impact</span><p>A durable cross-product identity layer that increases lifetime value and positions Udemy as a career-long companion, not a one-off marketplace.</p></div>
+            </div>
+            <footer class="proj-foot"><span>Contributors</span> Jen Byyny</footer>
+          </article>
+          <article class="proj reveal" data-sec="north-star" style="--c:#F5A623">
+            <header class="proj-head">
+              <span class="proj-num">02</span>
+              <div class="proj-meta">
+                <span class="tag" style="background:#F5A623">North Star</span>
+                <span class="date">May 2026</span>
+              </div>
+            </header>
+            <h3 class="proj-title">Integrated Consumer Platform — Strategy &amp; Narratives</h3>
+            <div class="dims">
+              <div class="dim"><span class="dim-k" style="color:#C4B5FD">Vision &amp; strategy</span><p>A single native mobile app that unifies the Consumer + Udemy Business “career companion” vision into one coherent interface — translating platform strategy into tangible UI.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#FF8F84">Learner &amp; engagement</span><p>One seamless place to learn, with continuity between personal upskilling and workplace learning instead of fragmented products.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#F7B84B">Business impact</span><p>Consolidates the consumer surface, focuses the roadmap on one flagship experience, and strengthens mobile as the primary growth channel.</p></div>
+            </div>
+            <footer class="proj-foot"><span>Contributors</span> Jen Byyny</footer>
+          </article></div>
+        </section>
+        <section class="group" data-sec="ai-discovery" id="ai-discovery">
+          <div class="group-head reveal" style="--c:#A78BFA">
+            <div class="group-line"></div>
+            <div>
+              <span class="group-eyebrow" style="color:#A78BFA">AI-Native Discovery</span>
+              <h2 class="group-title">Conversation over keywords — one cohesive AI surface</h2>
+              <p class="group-blurb">Reframing search and discovery as an intelligent, contextual dialogue, then consolidating every AI touchpoint into a single experience.</p>
+            </div>
+          </div>
+          <div class="grid">
+          <article class="proj reveal" data-sec="ai-discovery" style="--c:#A78BFA">
+            <header class="proj-head">
+              <span class="proj-num">03</span>
+              <div class="proj-meta">
+                <span class="tag" style="background:#A78BFA">AI Discovery</span>
+                <span class="date">March / April 2026</span>
+              </div>
+            </header>
+            <h3 class="proj-title">Conversational Discovery &amp; Evolving GenAI Search</h3>
+            <div class="dims">
+              <div class="dim"><span class="dim-k" style="color:#C4B5FD">Vision &amp; strategy</span><p>Reframe search as a conversation — onboarding becomes a dialogue that understands intent, evolving GenAI search from keyword matching to guided discovery.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#FF8F84">Learner &amp; engagement</span><p>Learners describe goals in natural language and are guided to the right content sooner, lowering the cold-start barrier for new users.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#F7B84B">Business impact</span><p>Higher activation and conversion from the first session; richer intent signals that improve recommendations and reduce search abandonment.</p></div>
+            </div>
+            <footer class="proj-foot"><span>Contributors</span> Jen Byyny</footer>
+          </article>
+          <article class="proj reveal" data-sec="ai-discovery" style="--c:#A78BFA">
+            <header class="proj-head">
+              <span class="proj-num">04</span>
+              <div class="proj-meta">
+                <span class="tag" style="background:#A78BFA">AI Discovery</span>
+                <span class="date">March 2026</span>
+              </div>
+            </header>
+            <h3 class="proj-title">The “Spine” — One Cohesive AI Experience</h3>
+            <div class="dims">
+              <div class="dim"><span class="dim-k" style="color:#C4B5FD">Vision &amp; strategy</span><p>Move the search bar into a single AI right-panel and consolidate every AI instance on the platform — like chapters held together by a book’s spine — into one robust, contextual experience.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#FF8F84">Learner &amp; engagement</span><p>A consistent, personal AI companion available everywhere, with no relearning of disconnected AI features.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#F7B84B">Business impact</span><p>Cohesion reduces design and engineering duplication, creates a defensible AI surface, and concentrates engagement into one measurable place.</p></div>
+            </div>
+            <footer class="proj-foot"><span>Contributors</span> Jen Byyny</footer>
+          </article>
+          <article class="proj reveal" data-sec="ai-discovery" style="--c:#A78BFA">
+            <header class="proj-head">
+              <span class="proj-num">05</span>
+              <div class="proj-meta">
+                <span class="tag" style="background:#A78BFA">AI Discovery</span>
+                <span class="date">November 2025</span>
+              </div>
+            </header>
+            <h3 class="proj-title">Search + GenAI Design Concepts</h3>
+            <div class="dims">
+              <div class="dim"><span class="dim-k" style="color:#C4B5FD">Vision &amp; strategy</span><p>Pull meta-data forward from course landing pages into search and encourage longer, conversational queries — getting learners to the right content sooner.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#FF8F84">Learner &amp; engagement</span><p>Faster, more confident decisions on the search results page; richer queries return better matches.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#F7B84B">Business impact</span><p>Improved search-to-enroll conversion and reduced bounce; conversational behavior seeds the broader GenAI strategy.</p></div>
+            </div>
+            <footer class="proj-foot"><span>Contributors</span> Jen Byyny</footer>
+          </article>
+          <article class="proj reveal" data-sec="ai-discovery" style="--c:#A78BFA">
+            <header class="proj-head">
+              <span class="proj-num">06</span>
+              <div class="proj-meta">
+                <span class="tag" style="background:#A78BFA">AI Discovery</span>
+                <span class="date">Concept</span>
+              </div>
+            </header>
+            <h3 class="proj-title">Reflect</h3>
+            <div class="dims">
+              <div class="dim"><span class="dim-k" style="color:#C4B5FD">Vision &amp; strategy</span><p>An early concept for moments of reflection in the learning journey — helping learners consolidate what they’ve learned and decide what comes next.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#FF8F84">Learner &amp; engagement</span><p>Encourages retention and metacognition, turning passive consumption into deliberate progress.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#F7B84B">Business impact</span><p>Deeper engagement and clearer “next step” pathways that drive continued learning and repeat sessions.</p></div>
+            </div>
+            <footer class="proj-foot"><span>Contributors</span> Jen Byyny</footer>
+          </article></div>
+        </section>
+        <section class="group" data-sec="engagement" id="engagement">
+          <div class="group-head reveal" style="--c:#FF6B5C">
+            <div class="group-line"></div>
+            <div>
+              <span class="group-eyebrow" style="color:#FF6B5C">Everyday Engagement</span>
+              <h2 class="group-title">Building a daily learning habit</h2>
+              <p class="group-blurb">Short-form content, feeds and timing metaphors designed for the moments between structured courses — the surfaces that drive DAL and WAL.</p>
+            </div>
+          </div>
+          <div class="grid">
+          <article class="proj reveal" data-sec="engagement" style="--c:#FF6B5C">
+            <header class="proj-head">
+              <span class="proj-num">07</span>
+              <div class="proj-meta">
+                <span class="tag" style="background:#FF6B5C">Engagement</span>
+                <span class="date">October 2025</span>
+              </div>
+            </header>
+            <h3 class="proj-title">Short-Format Content (Shorts) on Mobile</h3>
+            <div class="dims">
+              <div class="dim"><span class="dim-k" style="color:#C4B5FD">Vision &amp; strategy</span><p>Short-form learning for the moments between structured courses — reinforcing concepts and building a daily habit. The latest exploration tests Shorts alongside the Skills Passport concept.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#FF8F84">Learner &amp; engagement</span><p>Low-friction, snackable learning that fits into spare minutes and reinforces course concepts.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#F7B84B">Business impact</span><p>Directly targets daily and weekly active learning; builds habit loops that increase retention and frequency.</p></div>
+            </div>
+            <footer class="proj-foot"><span>Contributors</span> Jen Byyny · Daniela Bardales</footer>
+          </article>
+          <article class="proj reveal" data-sec="engagement" style="--c:#FF6B5C">
+            <header class="proj-head">
+              <span class="proj-num">08</span>
+              <div class="proj-meta">
+                <span class="tag" style="background:#FF6B5C">Engagement</span>
+                <span class="date">September 2025</span>
+              </div>
+            </header>
+            <h3 class="proj-title">Feeds + Shorts</h3>
+            <div class="dims">
+              <div class="dim"><span class="dim-k" style="color:#C4B5FD">Vision &amp; strategy</span><p>Define the purpose and shape of a mobile feed + shorts experience — what a continuous, personalized learning feed could be.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#FF8F84">Learner &amp; engagement</span><p>A scrollable, personalized entry point that surfaces relevant learning continuously.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#F7B84B">Business impact</span><p>Establishes the core engagement surface that habit and frequency metrics depend on.</p></div>
+            </div>
+            <footer class="proj-foot"><span>Contributors</span> Jen Byyny</footer>
+          </article>
+          <article class="proj reveal" data-sec="engagement" style="--c:#FF6B5C">
+            <header class="proj-head">
+              <span class="proj-num">09</span>
+              <div class="proj-meta">
+                <span class="tag" style="background:#FF6B5C">Engagement</span>
+                <span class="date">May 2025</span>
+              </div>
+            </header>
+            <h3 class="proj-title">Now, Next, Later</h3>
+            <div class="dims">
+              <div class="dim"><span class="dim-k" style="color:#C4B5FD">Vision &amp; strategy</span><p>Spatial “Points of Interest” metaphors for surfacing analogous learning across the platform at the right time and in the right context.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#FF8F84">Learner &amp; engagement</span><p>Surfaces the right subject at the right moment, nudging continued exploration.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#F7B84B">Business impact</span><p>Drives DAL and WAL by promoting timely, contextual re-engagement.</p></div>
+            </div>
+            <footer class="proj-foot"><span>Contributors</span> Jen Byyny</footer>
+          </article></div>
+        </section>
+        <section class="group" data-sec="foundation" id="foundation">
+          <div class="group-head reveal" style="--c:#16B8A6">
+            <div class="group-line"></div>
+            <div>
+              <span class="group-eyebrow" style="color:#16B8A6">A Simpler, Guided Foundation</span>
+              <h2 class="group-title">Navigation, structure, onboarding &amp; research</h2>
+              <p class="group-blurb">The groundwork beneath the vision — clearer navigation, scalable content structure, calmer results pages, a warmer first run and personas that anchor every decision.</p>
+            </div>
+          </div>
+          <div class="grid">
+          <article class="proj reveal" data-sec="foundation" style="--c:#16B8A6">
+            <header class="proj-head">
+              <span class="proj-num">10</span>
+              <div class="proj-meta">
+                <span class="tag" style="background:#16B8A6">Foundation</span>
+                <span class="date">August 2025</span>
+              </div>
+            </header>
+            <h3 class="proj-title">Future Navigation</h3>
+            <div class="dims">
+              <div class="dim"><span class="dim-k" style="color:#C4B5FD">Vision &amp; strategy</span><p>Re-envision navigation around upskilling with AI — break down the overloaded mega-menu and remove hover states (intended for Q3’25 testing).</p></div>
+              <div class="dim"><span class="dim-k" style="color:#FF8F84">Learner &amp; engagement</span><p>Clearer, less cluttered wayfinding focused on what learners want to do next.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#F7B84B">Business impact</span><p>Reduces cognitive overload that hurts conversion and modernizes the navigation every session touches.</p></div>
+            </div>
+            <footer class="proj-foot"><span>Contributors</span> Jen Byyny</footer>
+          </article>
+          <article class="proj reveal" data-sec="foundation" style="--c:#16B8A6">
+            <header class="proj-head">
+              <span class="proj-num">11</span>
+              <div class="proj-meta">
+                <span class="tag" style="background:#16B8A6">Foundation</span>
+                <span class="date">September 2025</span>
+              </div>
+            </header>
+            <h3 class="proj-title">Hubs + Channels</h3>
+            <div class="dims">
+              <div class="dim"><span class="dim-k" style="color:#C4B5FD">Vision &amp; strategy</span><p>Define the content and structure for hubs and channels — how topics and communities could be organized.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#FF8F84">Learner &amp; engagement</span><p>Coherent topic homes make it easier to go deep in an area of interest.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#F7B84B">Business impact</span><p>Structured content surfaces improve discovery and create scalable, ownable destinations.</p></div>
+            </div>
+            <footer class="proj-foot"><span>Contributors</span> Jen Byyny</footer>
+          </article>
+          <article class="proj reveal" data-sec="foundation" style="--c:#16B8A6">
+            <header class="proj-head">
+              <span class="proj-num">12</span>
+              <div class="proj-meta">
+                <span class="tag" style="background:#16B8A6">Foundation</span>
+                <span class="date">August 2025</span>
+              </div>
+            </header>
+            <h3 class="proj-title">Channels &amp; Wireframe Structure</h3>
+            <div class="dims">
+              <div class="dim"><span class="dim-k" style="color:#C4B5FD">Vision &amp; strategy</span><p>Evolve channel structure from early vision sketches into concrete wireframes (building on Eren’s vision).</p></div>
+              <div class="dim"><span class="dim-k" style="color:#FF8F84">Learner &amp; engagement</span><p>Predictable, navigable structure for browsing by interest.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#F7B84B">Business impact</span><p>A reusable structural pattern that scales content organization across the platform.</p></div>
+            </div>
+            <footer class="proj-foot"><span>Contributors</span> Jen Byyny</footer>
+          </article>
+          <article class="proj reveal" data-sec="foundation" style="--c:#16B8A6">
+            <header class="proj-head">
+              <span class="proj-num">13</span>
+              <div class="proj-meta">
+                <span class="tag" style="background:#16B8A6">Foundation</span>
+                <span class="date">Nov / Dec 2025</span>
+              </div>
+            </header>
+            <h3 class="proj-title">Simplify SRP Cards</h3>
+            <div class="dims">
+              <div class="dim"><span class="dim-k" style="color:#C4B5FD">Vision &amp; strategy</span><p>Simplify search-results cards — remove hover, strip meta-data clutter and use full-bleed imagery — so the most-used decision page is calmer and faster to scan.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#FF8F84">Learner &amp; engagement</span><p>Faster scanning and clearer choices on the page learners rely on most.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#F7B84B">Business impact</span><p>Higher search-to-enroll conversion through reduced friction and visual clarity.</p></div>
+            </div>
+            <footer class="proj-foot"><span>Contributors</span> Jen Byyny · Sarineh Issagholian</footer>
+          </article>
+          <article class="proj reveal" data-sec="foundation" style="--c:#16B8A6">
+            <header class="proj-head">
+              <span class="proj-num">14</span>
+              <div class="proj-meta">
+                <span class="tag" style="background:#16B8A6">Foundation</span>
+                <span class="date">October 2025</span>
+              </div>
+            </header>
+            <h3 class="proj-title">Onboarding with Uki (Uki Time)</h3>
+            <div class="dims">
+              <div class="dim"><span class="dim-k" style="color:#C4B5FD">Vision &amp; strategy</span><p>Uki (“You are the Key”), a Discovery &amp; Retention mascot, as a friendly assistant that sets learners up and stays on as a companion across the platform.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#FF8F84">Learner &amp; engagement</span><p>A warm, guided first run that reduces overwhelm and builds an ongoing relationship with the product.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#F7B84B">Business impact</span><p>Better onboarding completion and emotional attachment; a brand character that aids retention and recognition.</p></div>
+            </div>
+            <footer class="proj-foot"><span>Contributors</span> Sarineh Issagholian · Jen Byyny</footer>
+          </article>
+          <article class="proj reveal" data-sec="foundation" style="--c:#16B8A6">
+            <header class="proj-head">
+              <span class="proj-num">15</span>
+              <div class="proj-meta">
+                <span class="tag" style="background:#16B8A6">Foundation</span>
+                <span class="date">February 2026</span>
+              </div>
+            </header>
+            <h3 class="proj-title">4 Learner Narratives — Ethan, Lina, Erica &amp; more</h3>
+            <div class="dims">
+              <div class="dim"><span class="dim-k" style="color:#C4B5FD">Vision &amp; strategy</span><p>Narrative personas for distinct learner types, used to ground the GenAI / Conversational Search work and the Consumer Platform Vision.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#FF8F84">Learner &amp; engagement</span><p>Keeps design decisions anchored in real learner goals and contexts.</p></div>
+              <div class="dim"><span class="dim-k" style="color:#F7B84B">Business impact</span><p>A shared strategic vocabulary that aligns teams and de-risks investment in the right experiences.</p></div>
+            </div>
+            <footer class="proj-foot"><span>Contributors</span> Jen Byyny</footer>
+          </article></div>
+        </section>
+  </div>
+</section>
+
+<section class="closing" id="close">
+  <div class="wrap">
+    <span class="eyebrow">The direction of travel</span>
+    <h2>From a course marketplace to a career companion.</h2>
+    <p>AI-native discovery, everyday engagement and a portable skills identity — unified in one mobile-first experience built to grow daily and weekly active learning.</p>
+    <div class="sig"><b>Jen Byyny</b> &nbsp;·&nbsp; Udemy · Growth &amp; Discovery / Consumer Design</div>
+  </div>
+</section>
+
+<footer class="foot"><div class="wrap">Consumer Platform Vision — A Portfolio of Explorations · May 2025 – June 2026</div></footer>
+
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const chips=document.querySelectorAll('.chip'),groups=document.querySelectorAll('.group');
+chips.forEach(c=>c.addEventListener('click',()=>{
+  chips.forEach(x=>x.classList.remove('active'));c.classList.add('active');
+  const f=c.dataset.f;
+  groups.forEach(g=>{const show=(f==='all'||g.dataset.sec===f);g.style.display=show?'':'none';});
+}));
+addEventListener('scroll',()=>{document.querySelector('nav').style.background=scrollY>40?'rgba(18,10,38,.92)':'rgba(18,10,38,.72)';});
+</script>
+</body></html>
